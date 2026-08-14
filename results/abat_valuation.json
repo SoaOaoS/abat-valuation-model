@@ -1,0 +1,232 @@
+{
+  "analysis_date": "2026-08-13",
+  "inputs": {
+    "price": 2.4,
+    "shares_outstanding_m": 137.0,
+    "revenue_q3_fy26_m": 7.8,
+    "tflp_npv8_m": 2570.0,
+    "tflp_probability": 0.55,
+    "cash_m": 38.5
+  },
+  "sotp": {
+    "analysis_date": "2026-08-13",
+    "price_reference": 2.4,
+    "shares_outstanding_m": 137.0,
+    "segments": {
+      "recycling": {
+        "method": "DCF simplifi\u00e9 (recyclage)",
+        "base_annualized_revenue_m": 31.2,
+        "cashflows": [
+          {
+            "year": 1,
+            "revenue_m": 42.1,
+            "margin": 0.101,
+            "fcf_m": -1.2,
+            "pv_m": -1.1
+          },
+          {
+            "year": 2,
+            "revenue_m": 55.7,
+            "margin": 0.116,
+            "fcf_m": -1.1,
+            "pv_m": -0.8
+          },
+          {
+            "year": 3,
+            "revenue_m": 72.1,
+            "margin": 0.126,
+            "fcf_m": -0.9,
+            "pv_m": -0.6
+          },
+          {
+            "year": 4,
+            "revenue_m": 91.2,
+            "margin": 0.133,
+            "fcf_m": -0.6,
+            "pv_m": -0.4
+          },
+          {
+            "year": 5,
+            "revenue_m": 112.9,
+            "margin": 0.138,
+            "fcf_m": -0.4,
+            "pv_m": -0.2
+          },
+          {
+            "year": 6,
+            "revenue_m": 136.6,
+            "margin": 0.142,
+            "fcf_m": -0.1,
+            "pv_m": -0.1
+          },
+          {
+            "year": 7,
+            "revenue_m": 161.5,
+            "margin": 0.144,
+            "fcf_m": 0.2,
+            "pv_m": 0.1
+          },
+          {
+            "year": 8,
+            "revenue_m": 186.4,
+            "margin": 0.146,
+            "fcf_m": 0.4,
+            "pv_m": 0.2
+          }
+        ],
+        "terminal_value_m": 4.6,
+        "terminal_value_pv_m": 1.8,
+        "pv_explicit_m": -2.9,
+        "recycle_value_m": -1.1
+      },
+      "tonopah_flats_lithium": {
+        "method": "NPV PFS pond\u00e9r\u00e9 (TFLP)",
+        "npv8_pfs_m": 2570.0,
+        "probability_of_success": 0.55,
+        "discount_years": 3.0,
+        "npv_discounted_probability_weighted_m": 1006.1,
+        "irr_pfs": 0.218,
+        "note": "NPV du PFS ramen\u00e9e \u00e0 aujourd'hui (probabilit\u00e9 x actualisation)."
+      }
+    },
+    "net_cash_m": 38.5,
+    "total_asset_value_m": 1005.0,
+    "equity_value_m": 1043.5,
+    "value_per_share": 7.62,
+    "upside_vs_current": 2.174,
+    "disclaimer": "Illustratif, bas\u00e9 sur des informations publiques uniquement. Pas un conseil d'investissement. La valorisation r\u00e9elle d\u00e9pend de l'ex\u00e9cution, du prix du lithium, du financement et des permis."
+  },
+  "sensitivity": {
+    "grid": [
+      {
+        "p_tflp": 0.3,
+        "recycle_margin": 0.08,
+        "value_per_share": 3.86
+      },
+      {
+        "p_tflp": 0.3,
+        "recycle_margin": 0.12,
+        "value_per_share": 4.1
+      },
+      {
+        "p_tflp": 0.3,
+        "recycle_margin": 0.15,
+        "value_per_share": 4.28
+      },
+      {
+        "p_tflp": 0.3,
+        "recycle_margin": 0.18,
+        "value_per_share": 4.46
+      },
+      {
+        "p_tflp": 0.3,
+        "recycle_margin": 0.22,
+        "value_per_share": 4.7
+      },
+      {
+        "p_tflp": 0.45,
+        "recycle_margin": 0.08,
+        "value_per_share": 5.86
+      },
+      {
+        "p_tflp": 0.45,
+        "recycle_margin": 0.12,
+        "value_per_share": 6.1
+      },
+      {
+        "p_tflp": 0.45,
+        "recycle_margin": 0.15,
+        "value_per_share": 6.28
+      },
+      {
+        "p_tflp": 0.45,
+        "recycle_margin": 0.18,
+        "value_per_share": 6.46
+      },
+      {
+        "p_tflp": 0.45,
+        "recycle_margin": 0.22,
+        "value_per_share": 6.7
+      },
+      {
+        "p_tflp": 0.55,
+        "recycle_margin": 0.08,
+        "value_per_share": 7.2
+      },
+      {
+        "p_tflp": 0.55,
+        "recycle_margin": 0.12,
+        "value_per_share": 7.44
+      },
+      {
+        "p_tflp": 0.55,
+        "recycle_margin": 0.15,
+        "value_per_share": 7.62
+      },
+      {
+        "p_tflp": 0.55,
+        "recycle_margin": 0.18,
+        "value_per_share": 7.8
+      },
+      {
+        "p_tflp": 0.55,
+        "recycle_margin": 0.22,
+        "value_per_share": 8.04
+      },
+      {
+        "p_tflp": 0.7,
+        "recycle_margin": 0.08,
+        "value_per_share": 9.2
+      },
+      {
+        "p_tflp": 0.7,
+        "recycle_margin": 0.12,
+        "value_per_share": 9.44
+      },
+      {
+        "p_tflp": 0.7,
+        "recycle_margin": 0.15,
+        "value_per_share": 9.62
+      },
+      {
+        "p_tflp": 0.7,
+        "recycle_margin": 0.18,
+        "value_per_share": 9.8
+      },
+      {
+        "p_tflp": 0.7,
+        "recycle_margin": 0.22,
+        "value_per_share": 10.04
+      },
+      {
+        "p_tflp": 0.85,
+        "recycle_margin": 0.08,
+        "value_per_share": 11.2
+      },
+      {
+        "p_tflp": 0.85,
+        "recycle_margin": 0.12,
+        "value_per_share": 11.44
+      },
+      {
+        "p_tflp": 0.85,
+        "recycle_margin": 0.15,
+        "value_per_share": 11.62
+      },
+      {
+        "p_tflp": 0.85,
+        "recycle_margin": 0.18,
+        "value_per_share": 11.8
+      },
+      {
+        "p_tflp": 0.85,
+        "recycle_margin": 0.22,
+        "value_per_share": 12.04
+      }
+    ],
+    "axis": [
+      "p_tflp",
+      "recycle_margin"
+    ]
+  }
+}
