@@ -1,0 +1,108 @@
+{
+  "analysis_date": "2026-08-13",
+  "n_simulations": 20000,
+  "seed": 20260813,
+  "price_reference": 2.4,
+  "value_per_share": {
+    "name": "per_share",
+    "p5": -0.03,
+    "p25": 0.07,
+    "median": 0.18,
+    "p75": 0.34,
+    "p95": 0.72,
+    "mean": 0.24,
+    "std": 0.26
+  },
+  "decomposition": {
+    "recycling": {
+      "name": "recycling",
+      "p5": -19.0,
+      "p25": -9.4,
+      "median": -1.93,
+      "p75": 7.14,
+      "p95": 24.98,
+      "mean": -0.16,
+      "std": 13.7
+    },
+    "tflp": {
+      "name": "tflp",
+      "p5": 38.39,
+      "p25": 84.51,
+      "median": 137.82,
+      "p75": 214.83,
+      "p95": 385.45,
+      "mean": 165.97,
+      "std": 117.48
+    },
+    "net_cash": {
+      "name": "net_cash",
+      "p5": -58.29,
+      "p25": -54.11,
+      "median": -51.21,
+      "p75": -48.24,
+      "p95": -43.96,
+      "mean": -51.19,
+      "std": 4.35
+    },
+    "equity_value": {
+      "name": "equity_value",
+      "p5": -15.99,
+      "p25": 33.1,
+      "median": 87.17,
+      "p75": 164.9,
+      "p95": 337.42,
+      "mean": 114.62,
+      "std": 118.57
+    },
+    "total_shares_m": {
+      "name": "total_shares_m",
+      "p5": 356.53,
+      "p25": 419.5,
+      "median": 490.25,
+      "p75": 562.27,
+      "p95": 659.2,
+      "mean": 495.16,
+      "std": 92.85
+    }
+  },
+  "key_hypotheses": {
+    "p_success_tflp": {
+      "name": "p_success",
+      "p5": 0.04,
+      "p25": 0.07,
+      "median": 0.12,
+      "p75": 0.17,
+      "p95": 0.27,
+      "mean": 0.13,
+      "std": 0.07
+    },
+    "lithium_mean_usd_t": {
+      "name": "lithium",
+      "p5": 7235.24,
+      "p25": 9335.07,
+      "median": 11097.0,
+      "p75": 13410.87,
+      "p95": 18250.47,
+      "mean": 11758.1,
+      "std": 3721.24
+    },
+    "discount_capm": {
+      "name": "discount",
+      "p5": 0.11,
+      "p25": 0.13,
+      "median": 0.14,
+      "p75": 0.16,
+      "p95": 0.18,
+      "mean": 0.14,
+      "std": 0.02
+    }
+  },
+  "probabilities": {
+    "p_value_gt_price": 0.00025,
+    "p_value_lt_0": 0.1025,
+    "p_value_gt_6.5": 0.0,
+    "p_value_gt_7.0": 0.0,
+    "p_value_gt_10": 0.0
+  },
+  "disclaimer": "Illustratif, bas\u00e9 sur des informations publiques uniquement. Pas un conseil d'investissement. Distribution, pas une pr\u00e9diction."
+}

@@ -2,84 +2,102 @@
 
 NASDAQ: ABAT · [AmericanBatteryTechnology.com](https://americanbatterytechnology.com/)
 
-Modèle **SOTP (sum-of-the-parts)** de valorisation d'American Battery
-Technology Company, construit à partir d'**informations publiques uniquement**
-(communiqués, résultats trimestriels FY26, PFS du projet Tonopah Flats).
-**Illustratif — pas un conseil d'investissement.**
+Deux modèles de valorisation SOTP, construits à partir d'**informations
+publiques uniquement**. **Illustratif — pas un conseil d'investissement.**
 
-## Résultat principal
+## ⚠️ Leçon clé : le modèle déterministe était trop optimiste
 
-| Métrique                 | Valeur    |
-| ------------------------ | --------- |
-| Valeur par action (SOTP) | **$7.62** |
-| Cours de référence       | $2.40     |
-| Upside estimé            | **+217%** |
-| Valeur fonds propres     | ~$1 043 M |
+Le premier modèle (déterministe, `abat_valuation.py`) sortait **$7.62/action**
+mais avait des failles graves : il ignorait la **dilution massive** nécessaire
+au financement du TFLP (~$2Md de capex) et utilisait une **P(succès) subjective
+de 55%**. Le modèle Monte Carlo corrigé (`abat_valuation_mc.py`) intègre ces
+deux réalités et donne un résultat radicalement différent.
 
-La valorisation est **dominée par le projet Tonopah Flats Lithium (TFLP)** :
-la valeur du recyclage est encore faible (business en ramp-up, marge mince) et
-dépend d'une probabilité de réalisation élevée pour le projet minier.
+## Résultat du modèle Monte Carlo (le plus réaliste)
+
+| Percentile        | Valeur/action |
+| ----------------- | ------------- |
+| P5                | -$0.03        |
+| P25               | $0.07         |
+| **P50 (médiane)** | **$0.18**     |
+| P75               | $0.34         |
+| P95               | $0.72         |
+
+- **P(valeur > cours $2.40) : 0%**
+- **P(valeur < 0) : ~10%**
+- Actions totales : ~490M (vs 137M aujourd'hui) — dilution massive
+
+**Interprétation** : au cours actuel de $2.40, le marché valorise ABAT au-dessus
+de la valeur intrinsèque médiane estimée. C'est cohérent avec la chute du titre
+de $11.49 (début 2026) à $2.40 : le marché a déjà intégré le pessimisme sur le
+financement et l'exécution du TFLP.
+
+## Pourquoi le MC est plus réaliste que le déterministe
+
+| Facteur              | Déterministe    | Monte Carlo                                                           |
+| -------------------- | --------------- | --------------------------------------------------------------------- |
+| P(succès TFLP)       | 55% (subjectif) | **11.6%** (décomposé : permis × financement × construction × offtake) |
+| Dilution             | ignorée         | **explicite** (~490M actions)                                         |
+| Prix du lithium      | statique        | **mean-reverting stochastique**                                       |
+| Taux d'actualisation | 12% arbitraire  | **CAPM** (~14.3%)                                                     |
+| Sortie               | un point        | **distribution complète**                                             |
 
 ## Les deux segments
 
-**1. Recyclage lithium-ion (DCF simplifié)**
+**1. Recyclage lithium-ion (DCF)**
 
 - Revenue record Q3 FY26 : **$7.8M** (+64% séquentiel), premier trimestre de
   marge brute positive.
-- Revenue annualisé de base ~$31M ; croissance +35%/an décroissante vers un
-  taux terminal de 3%, marge terminale 15%.
-- Le DCF sort légèrement négatif sur l'horizon court (ramp-up, capex) →
-  contribution dominée par la valeur terminale. Conservateur.
+- Marge et croissance corrélées au prix du lithium.
+- Contribution médiane faible (~-$2M) : le business est en ramp-up, la valeur
+  est dominée par la valeur terminale.
 
 **2. Tonopah Flats Lithium — TFLP (NPV pondéré)**
 
-- PFS (oct 2025) : 30 000 t/an de lithium hydroxide, NPV@8% **$2.57 Md**,
-  IRR **21.8%**, coût $4 307/t.
-- Pondération : **P(succès) = 55%**, décalage moyen 3 ans, taux 12%.
-- DOE grant **$115M réinstauré** (juin 2026), projet FAST-41 prioritaire.
-- Valeur actualisée/pondérée : **~$1 006 M**.
+- PFS (oct 2025) : 30 000 t/an LHM, NPV@8% **$2.57 Md**, IRR 21.8%.
+- NPV re-scalée par le prix du lithium (mean-reverting).
+- P(succès) décomposée : permis × financement × construction × offtake ≈ 11.6%.
+- DOE grant $115M réinstauré (juin 2026), FAST-41 prioritaire.
+- Contribution médiane : ~$138M.
 
-## Sensibilité
+## Failles identifiées et corrigées (audit)
 
-| P(TFLP) \ marge recyclage | 8%     | 15%    | 22%    |
-| ------------------------- | ------ | ------ | ------ |
-| **30%**                   | $3.86  | $4.28  | $4.70  |
-| **55%**                   | $7.20  | $7.62  | $8.04  |
-| **85%**                   | $11.20 | $11.62 | $12.04 |
+1. **Dilution ignorée** (faille majeure) → modélisée explicitement.
+2. **P(succès) subjective** → décomposée en 4 étapes indépendantes.
+3. **Prix du lithium statique** → processus mean-reverting (OU).
+4. **Taux d'actualisation arbitraire** → CAPM avec prime de taille.
+5. **Sortie en point** → distribution complète (percentiles).
+6. **Burn constant** → burn décroissant (recyclage atteint le break-even).
+7. **Actions devinées** → distribution.
+8. **Corrélation segments** → prix du lithium affecte recyclage ET TFLP.
 
-## Principales hypothèses
+## Limites résiduelles
 
-- Actions en circulation : ~137 M (ordre de grandeur à partir du mcap).
-- Cash net : $38.5 M (Q3 FY26), zéro dette.
-- Taux d'actualisation 12% (small-cap), marge terminale 15%.
-
-## Failles / limites du modèle
-
-1. **Le segment recyclage est dominé par la valeur terminale** : le DCF est
-   très sensible à la marge terminale et au taux de croissance, difficile à
-   estimer pour un business en ramp-up.
-2. **Probabilité TFLP subjective** : 55% est une estimation. À 30% la valeur
-   tombe à ~$4/action, à 85% elle monte à ~$11.
-3. **Sensibilité au prix du lithium** : le NPV du PFS suppose un prix du
-   lithium donné ; un prix bas efface une partie de la valeur.
-4. **Financement du TFLP** : la construction (~$2 Md de capex) n'est pas
-   financée ; risque de dilution ou de dette massive.
-5. **Dilution** : le nombre d'actions a fluctué ; la valeur/action est
-   sensible au décompte exact des actions.
+1. **Données publiques limitées** : ~5 points de revenus, PFS non audité.
+2. **Prix du lithium** : le NPV du PFS est très sensible au prix ; le modèle
+   mean-reverting est une approximation.
+3. **Financement** : la structure exacte (dette vs equity) est inconnue.
+4. **Exécution** : coûts de construction, délais, technologie non prouvée à
+   l'échelle commerciale.
+5. **Le marché peut rester irrationnel** : la valeur intrinsèque ≠ le prix.
 
 ## Usage
 
 ```bash
+# Modèle déterministe (référence, trop optimiste)
 python3 abat_valuation.py
+
+# Modèle Monte Carlo (réaliste, recommandé)
+python3 abat_valuation_mc.py --n 20000
 ```
 
-Sorties : console + `results/abat_valuation.json`.
+Sorties : console + `results/abat_valuation.json` / `results/abat_valuation_mc.json`.
 
 ## Sources
 
 - Résultats FYQ2 FY26 (fév 2026) : revenue $4.8M, cash $48.7M, zéro dette.
 - Résultats FYQ3 FY26 (mai 2026) : revenue $7.8M, premier trimestre de marge
   brute positive, cash ~$38.5M.
-- PFS Tonopah Flats (oct 2025) : NPV@8% $2.57 Md, IRR 21.8%.
+- PFS Tonopah Flats (oct 2025) : NPV@8% $2.57 Md, IRR 21.8%, capex ~$2Md.
 - DOE grant $115M réinstauré (juin 2026).
 - Cibles analystes : $6.50–$7.00 (Alliance Global, Maxim), consensus Buy.
